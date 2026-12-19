@@ -3,11 +3,14 @@ export type Stack = {
   name: string;
 };
 
+export type ProjectCategory = "website" | "web-app" | "mobile-app";
+
 export type Project = {
   id: number;
   slug: string;
   blurb: string;
   tag: string;
+  category: ProjectCategory;
   name: string;
   description: string;
   role: string;
