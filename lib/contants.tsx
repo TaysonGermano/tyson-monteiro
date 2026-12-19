@@ -8,149 +8,13 @@ import {
   Wrench,
   LifeBuoy,
 } from "lucide-react";
-import type { Project } from "@/lib/types";
+import type { Project, ProjectCategory } from "@/lib/types";
 
-export const FILTERS = [
-  {
-    name: "All Projects",
-    active: true,
-    id: 0,
-  },
-  {
-    name: "Reactjs",
-    active: false,
-    id: 1,
-  },
-  {
-    name: "Typescript",
-    active: false,
-    id: 2,
-  },
-  {
-    name: "Nextjs",
-    active: false,
-    id: 3,
-  },
-  {
-    name: "Tailwind CSS",
-    active: false,
-    id: 4,
-  },
-  {
-    name: "Nodejs",
-    active: false,
-    id: 5,
-  },
-  {
-    name: "Mongodb",
-    active: false,
-    id: 6,
-  },
-  {
-    name: "MUI",
-    active: false,
-    id: 7,
-  },
-  {
-    name: "Jquery",
-    active: false,
-    id: 9,
-  },
-  {
-    name: "My SQL",
-    active: false,
-    id: 10,
-  },
-  {
-    name: "PHP",
-    active: false,
-    id: 11,
-  },
-  {
-    name: "React Native",
-    active: false,
-    id: 12,
-  },
-  {
-    name: "Expo Go",
-    active: false,
-    id: 13,
-  },
-  {
-    name: "React Native Paper",
-    active: false,
-    id: 14,
-  },
-  {
-    name: "Redux",
-    active: false,
-    id: 15,
-  },
-  {
-    name: "Zustand",
-    active: false,
-    id: 18,
-  },
-  {
-    name: "Postgres",
-    active: false,
-    id: 20,
-  },
-  {
-    name: "Neon",
-    active: false,
-    id: 21,
-  },
-  {
-    name: "Drizzle ORM",
-    active: false,
-    id: 22,
-  },
-  {
-    name: "Better Auth",
-    active: false,
-    id: 23,
-  },
-  {
-    name: "Vitest",
-    active: false,
-    id: 24,
-  },
-  {
-    name: "Playwright",
-    active: false,
-    id: 25,
-  },
-  {
-    name: "Turso",
-    active: false,
-    id: 26,
-  },
-  {
-    name: "Upstash Redis",
-    active: false,
-    id: 27,
-  },
-  {
-    name: "Resend",
-    active: false,
-    id: 28,
-  },
-  {
-    name: "Tailwind CSS v4",
-    active: false,
-    id: 29,
-  },
-  {
-    name: "Kysely",
-    active: false,
-    id: 30,
-  },
-  {
-    name: "Tiptap",
-    active: false,
-    id: 31,
-  },
+export const FILTERS: { id: ProjectCategory | "all"; name: string }[] = [
+  { id: "all", name: "All" },
+  { id: "website", name: "Website" },
+  { id: "web-app", name: "Web Apps" },
+  { id: "mobile-app", name: "Mobile Apps" },
 ];
 
 export const PROJECTS: Project[] = [
@@ -158,6 +22,7 @@ export const PROJECTS: Project[] = [
     id: 11,
     name: "Picks Football",
     slug: "picks-football",
+    category: "web-app",
     blurb: "Football prediction platform for Europe’s biggest leagues",
     description:
       "Picks works out the chance of every result in Europe’s biggest leagues, shows you the reasoning behind each number, and keeps a public record of how those predictions actually turned out.",
@@ -206,6 +71,7 @@ export const PROJECTS: Project[] = [
     id: 2,
     name: "PlaylistGenius",
     slug: "playlistgenius",
+    category: "web-app",
     blurb: "Playlist generator for DJs & music lovers",
     description:
       "PlaylistGenius crafts personalized playlists tailored to the user's criteria. Perfect for DJs and music enthusiasts, it includes features like exporting to YouTube and Spotify, merging two or more playlists, and creating playlists based on mood, BPM, genre, and more.",
@@ -254,6 +120,7 @@ export const PROJECTS: Project[] = [
     id: 1,
     name: "Yenza Prep",
     slug: "yenza-prep",
+    category: "web-app",
     blurb: "Online learning platform for Grade 6 & 7 students",
     description:
       "Yenza Prep is an innovative online learning platform built for Grade 6 & 7 students. It combines interactive quizzes, assessments, and exercises with personalized learning paths tailored to each learner’s interests and strengths. Students also gain access to career insights to help guide their future choices.",
@@ -297,6 +164,7 @@ export const PROJECTS: Project[] = [
     id: 3,
     name: "Host Agents for Owners",
     slug: "host-agents-for-owners",
+    category: "mobile-app",
     blurb: "React Native app for property owners",
     description:
       "Host Agents for Owners is a React Native app designed for property owners to manage their properties with ease. This app is a testament to my expertise in React Native, showcasing my ability to create user-friendly interfaces and seamless functionality.",
@@ -324,6 +192,7 @@ export const PROJECTS: Project[] = [
     id: 4,
     name: "Host Agents for Property Hosts",
     slug: "host-agents-for-property-hosts",
+    category: "mobile-app",
     blurb: "Cross-platform property management app",
     description:
       "My inaugural venture into React Native, Host Agents for Managers, stands as a testament to my early expertise. Tailored primarily for company employees engaged in property management, this versatile app is accessible on both Android and iOS platforms. Seamless fusion of functionality and user-friendly design.",
@@ -348,9 +217,82 @@ export const PROJECTS: Project[] = [
     image: "/hostagentsformanagers.png",
   },
   {
+    id: 12,
+    name: "Online Building",
+    slug: "online-building",
+    category: "website",
+    blurb: "Online timber & building material store in the Western Cape",
+    description:
+      "Online Building is a Cape Town building material supplier, established in 2007, serving hardware stores, builders, shopfitters, project managers, carpenters and manufacturers across the Western and Southern Cape. The site is a full WooCommerce store for pine, hardwoods, boards, Nutec, fibre cement and fasteners, with trade accounts, ex-VAT pricing, a deck calculator, a blog and careers pages.",
+    role: "Web Developer",
+    stack: [
+      { id: 32, name: "WordPress" },
+      { id: 33, name: "WooCommerce" },
+    ],
+    tag: "",
+    access: "Public",
+    link: "https://onlinebuilding.co.za/",
+    image: "/onlinebuilding.webp",
+  },
+  {
+    id: 13,
+    name: "Purely Local",
+    slug: "purely-local",
+    category: "website",
+    blurb: "South African travel, food & lifestyle magazine",
+    description:
+      "Purely Local is a South African lifestyle publication that grew out of a community print magazine. The site covers what's on, travel, eating and drinking and lifestyle stories across Cape Town, Johannesburg, KwaZulu-Natal and the Eastern Cape, keeps an archive of every past print issue, and offers advertising for local businesses.",
+    role: "Web Developer",
+    stack: [
+      { id: 32, name: "WordPress" },
+    ],
+    tag: "",
+    access: "Public",
+    link: "https://purely-local.co.za/",
+    image: "/purelylocal.webp",
+  },
+  {
+    id: 14,
+    name: "Tombake",
+    slug: "tombake",
+    category: "website",
+    blurb: "Commercial bakery & catering equipment supplier",
+    description:
+      "Tombake is a South African manufacturer and distributor of commercial bakery, catering and hot food equipment, supplying retailers such as Shoprite, SPAR and Food Lover's Market for over 19 years. The site presents a large product catalogue, from rotary rack ovens, proofers and mixers to refrigeration and full industrial production lines, alongside equipment rental, news, a gallery, support and a quote request flow.",
+    role: "Web Developer",
+    stack: [
+      { id: 32, name: "WordPress" },
+      { id: 33, name: "WooCommerce" },
+    ],
+    tag: "",
+    access: "Public",
+    link: "https://www.tombake.co.za/",
+    image: "/tombake.webp",
+  },
+  {
+    id: 15,
+    name: "GreaseOff",
+    slug: "greaseoff",
+    category: "website",
+    blurb: "Eco-friendly, food-safe cleaning product site",
+    description:
+      "GreaseOff is a non-toxic, biodegradable cleaning product for breaking down fat, oil and grease on floors, walls, cooking equipment and grease traps. The site explains how the product works across its six applications, includes interactive before-and-after comparison sliders, a full product specification, the green science behind it, its SABS 1828, ISO 9001 and Halaal certifications, and an order and contact flow.",
+    role: "Web Developer",
+    stack: [
+      { id: 34, name: "HTML" },
+      { id: 35, name: "CSS" },
+      { id: 8, name: "Javascript" },
+    ],
+    tag: "",
+    access: "Public",
+    link: "https://www.greaseoff.co.za/",
+    image: "/greaseoff.webp",
+  },
+  {
     id: 7,
     name: "Holiday Apartments",
     slug: "holiday-apartments",
+    category: "website",
     blurb: "Short-term rental booking platform",
     description:
       "Holiday Apartments is your go-to booking platform for delightful short-term rentals. Following the footsteps of Airbnb and Booking.com, they provide an array of listings across South Africa, ensuring you find the perfect accommodation for your stay.",
@@ -390,6 +332,7 @@ export const PROJECTS: Project[] = [
     id: 5,
     name: "ActivityHub",
     slug: "activityhub",
+    category: "website",
     blurb: "Curated tours & activities platform in Cape Town",
     description:
       "ActivityHub is your premier platform for curated tours and activities. Nestled in the heart of Cape Town, ActivityHub has been dedicated to providing clients with the finest vacation experiences and more. Explore the wonders of South Africa, where each activity is crafted to make your journey truly memorable.",
@@ -421,6 +364,7 @@ export const PROJECTS: Project[] = [
     id: 6,
     name: "Host Agents Dashboard",
     slug: "host-agents-dashboard",
+    category: "web-app",
     blurb: "Legacy PHP backend rebuilt in modern React",
     description:
       "In response to the company's vision for an enhanced business system, I spearheaded the transformation of their antiquated PHP backend to a modern React.js version. This revamped system integrates with their existing PHP/Laravel API, facilitating secure and efficient data transfer.",
@@ -456,6 +400,7 @@ export const PROJECTS: Project[] = [
     id: 9,
     name: "BClear",
     slug: "bclear",
+    category: "web-app",
     blurb: "SEO tool that tells you exactly which pages to improve",
     description:
       "BClear reads your own Google Search Console data and tells you exactly which pages to improve, which keywords to chase, and what to write next. Real data, clear actions, no guesswork.",
@@ -481,6 +426,7 @@ export const PROJECTS: Project[] = [
     id: 10,
     name: "ShortlistCV",
     slug: "shortlist-cv",
+    category: "web-app",
     blurb: "CV builder with true-to-export live PDF preview",
     description:
       "ShortlistCV is a guided, section-based CV editor with a live preview that renders the actual PDF export (via @react-pdf/renderer, painted to canvas with pdf.js) rather than an HTML approximation. It ships 16 templates, 9 of them flagged ATS-safe, a transparent 0–100 CV score built from 16 weighted, convention-backed rules, and in-browser import from PDF, TXT or Markdown so files never touch the server. Accounts use Better Auth (Google OAuth and email/password), with opt-in private shareable links, a curated job-portals directory, and full English/Portuguese internationalization at 457 keys each. Built with Next.js 16 and React 19, including a custom Kysely dialect for libSQL and a security model where ownership always comes from the session, never the request.",
